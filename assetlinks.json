@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "in.fasalpanna.app",
+        "sha256_cert_fingerprints": ["2B:82:83:D7:87:B6:D3:4F:29:C6:17:39:65:95:41:11:3B:5E:FA:11:62:5F:84:8E:ED:EA:04:83:D6:DB:5B:22"]
+      }
+    }]
