@@ -1,15 +1,948 @@
-[
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kisan Guide Rajasthan — Field & Counter Assistant</title>
+<style>
+:root{
+  --p:#14532d;--p2:#166534;--soft:#dcfce7;
+  --bg:#f1f5f9;--card:#ffffff;--txt:#0f172a;--mut:#475569;--bdr:#cbd5e1;
+  --red:#b91c1c;--red-bg:#fef2f2;--amb:#92400e;--amb-bg:#fffbeb;--blu:#1d4ed8;--blu-bg:#eff6ff;
+}
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+body{background:var(--bg);color:var(--txt);padding-bottom:72px;font-size:15px;line-height:1.45}
+
+header{background:var(--p);color:#fff;padding:12px 14px;box-shadow:0 2px 8px rgba(0,0,0,.15);position:sticky;top:0;z-index:20}
+.hdr{max-width:880px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.hdr h1{font-size:1.08rem;font-weight:800;letter-spacing:-.2px}
+.hdr p{font-size:.73rem;opacity:.9}
+.hdr-btns{display:flex;gap:6px;align-items:center;flex-shrink:0}
+.pill-btn{background:#fff;color:var(--p);border:none;padding:6px 13px;border-radius:999px;font-weight:800;font-size:.82rem;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:4px}
+.pill-call{background:#fef08a;color:#713f12}
+
+.wrap{max-width:880px;margin:12px auto;padding:0 12px}
+
+.setup{background:#fff;border:1px solid var(--bdr);border-radius:14px;padding:12px;margin-bottom:12px;display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.full{grid-column:1/-1}
+.belts{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.belt{background:#e2e8f0;border:none;padding:6px 11px;border-radius:999px;font-size:.77rem;font-weight:800;cursor:pointer;color:var(--txt)}
+.belt.on{background:var(--p);color:#fff}
+.setup label{display:block;font-size:.69rem;font-weight:800;color:var(--mut);margin-bottom:4px;text-transform:uppercase;letter-spacing:.3px}
+.setup select,.setup input{width:100%;padding:9px 10px;border:1.5px solid var(--bdr);border-radius:9px;font-size:.92rem;font-weight:700;background:#fff;color:var(--txt)}
+.area-row{display:flex;gap:6px}
+.area-row input{width:80px;flex-shrink:0}
+.zone-strip{font-size:.8rem;color:var(--mut);background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:7px 10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}
+
+.search-box{margin-bottom:10px;position:relative}
+.search-box input{width:100%;padding:10px 36px 10px 12px;border:1.5px solid var(--bdr);border-radius:10px;font-size:.9rem;font-weight:600;background:#fff}
+.search-clear{position:absolute;right:10px;top:50%;transform:translateY(-50%);border:none;background:#e2e8f0;color:var(--mut);border-radius:50%;width:22px;height:22px;font-weight:800;cursor:pointer;display:none}
+
+.crops{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+@media(max-width:560px){.crops{grid-template-columns:repeat(2,1fr)}}
+.cbtn{background:#fff;border:2px solid var(--bdr);border-radius:12px;padding:9px 6px;text-align:center;font-weight:800;font-size:.85rem;cursor:pointer;color:var(--txt);transition:.12s}
+.cbtn span{display:block;font-size:1.35rem;margin-bottom:2px}
+.cbtn.rec{background:#f0fdf4;border-color:#86efac}
+.cbtn.on{background:var(--p);color:#fff;border-color:var(--p)}
+
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px}
+@media(max-width:500px){.tabs{grid-template-columns:repeat(2,1fr)}}
+.tab{background:#e2e8f0;border:none;padding:10px 6px;border-radius:10px;font-weight:800;font-size:.83rem;cursor:pointer;color:var(--txt)}
+.tab.on{background:var(--p2);color:#fff}
+
+.triage-bar{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:12px}
+@media(min-width:600px){.triage-bar{grid-template-columns:repeat(5,1fr)}}
+.tr-btn{background:#fff;border:1.5px solid var(--bdr);border-radius:10px;padding:8px 6px;font-size:.78rem;font-weight:800;cursor:pointer;color:var(--txt);text-align:center}
+.tr-btn.on{background:var(--p);color:#fff;border-color:var(--p)}
+
+.card{background:#fff;border:1px solid var(--bdr);border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.03)}
+.prob-title{font-size:1.05rem;font-weight:800;color:var(--red);margin-bottom:6px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.badges{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.badge{font-size:.7rem;font-weight:800;padding:3px 8px;border-radius:6px;white-space:nowrap}
+.stg{background:var(--amb-bg);color:var(--amb)}
+.moa{background:#f1f5f9;color:#334155}
+.phi{background:var(--blu-bg);color:var(--blu)}
+
+.img-wrap{border-radius:10px;overflow:hidden;border:1px solid var(--bdr);margin:8px 0;background:#0f172a}
+.img-wrap img{width:100%;height:215px;object-fit:cover;display:block}
+.img-cap{background:#f8fafc;color:var(--mut);font-size:.74rem;padding:6px 9px;border-top:1px solid #e2e8f0}
+.sym-fallback{background:#fff7ed;border-color:#fdba74;padding:11px}
+.sym-fb-head{display:flex;justify-content:space-between;gap:8px;font-size:.76rem;color:#9a3412;margin-bottom:8px}
+.sym-fb-grid{display:grid;grid-template-columns:1fr 2fr;gap:8px}
+@media(max-width:480px){.sym-fb-grid{grid-template-columns:1fr}}
+.sym-fb-grid div{background:#fff;border:1px solid #fed7aa;border-radius:8px;padding:8px}
+.sym-fb-grid small{display:block;font-size:.66rem;color:var(--mut);font-weight:700;text-transform:uppercase}
+.sym-fb-grid b{font-size:.84rem;color:var(--txt)}
+
+.sym{background:var(--red-bg);padding:9px 10px;border-radius:8px;font-size:.89rem;margin-bottom:8px}
+.etl{background:var(--amb-bg);border:1px solid #fcd34d;color:var(--amb);padding:8px 10px;border-radius:8px;font-size:.83rem;font-weight:700;margin-bottom:10px}
+
+.rx-box{background:#f0fdf4;border:1.5px solid #86efac;border-radius:10px;padding:11px;margin-bottom:8px}
+.rx-name{font-weight:800;font-size:.93rem;color:var(--p)}
+.rx-sub{font-size:.77rem;color:var(--mut);margin-top:2px}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:9px;text-align:center}
+.num{background:#fff;border:1px solid #bbf7d0;border-radius:8px;padding:7px 4px}
+.num small{display:block;font-size:.65rem;font-weight:700;color:var(--mut)}
+.num b{font-size:.92rem;color:var(--p)}
+
+.actions{display:flex;gap:7px;margin-top:9px;flex-wrap:wrap}
+.btn{flex:1;min-width:105px;padding:9px 8px;border-radius:9px;font-size:.82rem;font-weight:800;border:1px solid var(--bdr);background:#f8fafc;color:var(--txt);text-align:center;text-decoration:none;cursor:pointer}
+.btn-wa{background:#16a34a;color:#fff;border-color:#16a34a}
+.btn-deep{background:#eff6ff;color:#1e3a8a;border-color:#93c5fd}
+.btn-print{background:#fef9c3;color:#713f12;border-color:#fde047}
+
+.deep-drawer{display:none;margin-top:10px;background:#f8fafc;border:1px solid var(--bdr);border-radius:10px;padding:11px;font-size:.84rem}
+.deep-drawer.open{display:block}
+.deep-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+@media(max-width:560px){.deep-grid{grid-template-columns:1fr}}
+.deep-kv{background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:8px}
+.deep-kv small{display:block;font-size:.66rem;font-weight:800;color:var(--mut);text-transform:uppercase}
+.deep-list{margin-left:16px;margin-top:4px}
+.deep-list li{margin-bottom:4px}
+
+.row{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid #e2e8f0;gap:10px}
+.row:last-child{border-bottom:none}
+.qty{background:var(--soft);color:var(--p);padding:6px 11px;border-radius:8px;font-weight:800;font-size:.9rem;text-align:right;white-space:nowrap}
+
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:480px){.info-grid{grid-template-columns:1fr}}
+.kv{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px}
+.kv small{display:block;font-size:.7rem;font-weight:700;color:var(--mut);text-transform:uppercase}
+.kv b{font-size:.9rem}
+
+.safe-list{list-style:none;display:grid;gap:8px}
+.safe-list li{background:#f8fafc;border-left:4px solid var(--p2);padding:9px 11px;border-radius:8px;font-size:.86rem}
+
+.note{font-size:.75rem;color:var(--mut);text-align:center;margin-top:12px;padding:0 8px}
+
+/* Print Counter Slip Styling */
+.print-header{display:none}
+@media print{
+  body{background:#fff;padding:0;font-size:13px}
+  header,.belts,.crops,.tabs,.triage-bar,.search-box,.actions,.img-wrap{display:none!important}
+  .print-header{display:block;border-bottom:2px solid #000;padding-bottom:8px;margin-bottom:10px}
+  .setup{border:1px solid #000;padding:8px;margin-bottom:10px}
+  .card{border:1px solid #999;page-break-inside:avoid;margin-bottom:10px;padding:10px}
+  .deep-drawer{display:block!important;background:#fff}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hdr">
+    <div>
+      <h1 id="hTitle">Kisan Guide — Rajasthan</h1>
+      <p id="hSub">41 Districts • 8 Core Crops • Field &amp; Counter Ready</p>
+    </div>
+    <div class="hdr-btns">
+      <a class="pill-btn pill-call" href="tel:18001801551" title="Kisan Call Centre">📞 1551</a>
+      <button class="pill-btn" id="langBtn" onclick="toggleLang()">हिंदी</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="print-header">
+    <h2>Kisan Guide Rajasthan — Counter &amp; Field Advisory Slip</h2>
+    <p id="printMeta"></p>
+  </div>
+
+  <div class="setup">
+    <div class="full">
+      <div class="belts">
+        <button class="belt on" id="b-all" onclick="setBelt('all')">All (41)</button>
+        <button class="belt" id="b-ms" onclick="setBelt('ms')">Marwar &amp; Shekhawati</button>
+        <button class="belt" id="b-hm" onclick="setBelt('hm')">Hadoti &amp; Mewar</button>
+      </div>
+      <label id="lDist">District (Rajasthan)</label>
+      <select id="dist" onchange="savePrefs();render()"></select>
+    </div>
+    <div class="full zone-strip">
+      <span id="zoneStrip"></span>
+      <button class="pill-btn" style="background:#e2e8f0;font-size:.74rem;padding:4px 10px" onclick="window.print()">🖨️ <span id="printLbl">Print Slip</span></button>
+    </div>
+    <div>
+      <label id="lArea">Field Size</label>
+      <div class="area-row">
+        <input type="number" id="area" value="1" min="0.1" step="0.25" oninput="savePrefs();render()">
+        <select id="unit" onchange="savePrefs();render()">
+          <option value="1">Acre</option>
+          <option value="0.625">Pucca Bigha</option>
+          <option value="0.4">Kaccha Bigha</option>
+          <option value="2.471">Hectare</option>
+        </select>
+      </div>
+    </div>
+    <div>
+      <label id="lPump">Spray Tank Size</label>
+      <select id="tank" onchange="savePrefs();render()">
+        <option value="15">15 L Knapsack</option>
+        <option value="16">16 L Battery Pump</option>
+        <option value="20">20 L Pump</option>
+        <option value="500">500 L Tractor Tank</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="crops" id="cropGrid"></div>
+
+  <div class="tabs">
+    <button class="tab on" id="t-spray" onclick="setTab('spray')">💊 Spray</button>
+    <button class="tab" id="t-fert" onclick="setTab('fert')">🧪 Fertilizer</button>
+    <button class="tab" id="t-info" onclick="setTab('info')">🌱 Seed &amp; Info</button>
+    <button class="tab" id="t-safe" onclick="setTab('safe')">🛡️ Spray Rules</button>
+  </div>
+
+  <div class="search-box" id="searchWrap">
+    <input type="text" id="qSearch" placeholder="Search pest, symptom, or medicine (e.g. rust, फली, aphid, emamectin)..." oninput="render()">
+    <button class="search-clear" id="qClear" onclick="clearSearch()">×</button>
+  </div>
+
+  <div id="triageBar" class="triage-bar"></div>
+  <div id="out"></div>
+  <div class="note" id="note">Reference doses based on ICAR / SAU / CIB&amp;RC guidelines. Always verify active product label claims, PHI waiting days, Soil Health Card data, and local KVK advice before spraying. Kisan Call Centre: 1800-180-1551.</div>
+</div>
+
+<script>
+const ASSET_VERSION = "2026-12-18-v2";
+
+const ZONES = {
+  IA:  {n:"I-A Arid Western",r:"200–370 mm",c:["bajra","guar","mustard","wheat"]},
+  IB:  {n:"I-B Irrigated NW Plain",r:"100–350 mm",c:["wheat","mustard","gram","guar"]},
+  IC:  {n:"I-C Hyper-Arid Irrigated",r:"100–350 mm",c:["bajra","guar","groundnut","gram","wheat"]},
+  IIA: {n:"II-A Inland Drainage",r:"300–500 mm",c:["bajra","groundnut","guar","mustard","wheat"]},
+  IIB: {n:"II-B Luni Basin",r:"300–500 mm",c:["bajra","guar","mustard","wheat"]},
+  IIIA:{n:"III-A Semi-Arid East",r:"500–700 mm",c:["bajra","groundnut","wheat","mustard","gram"]},
+  IIIB:{n:"III-B Flood-Prone East",r:"500–700 mm",c:["mustard","wheat","maize","gram"]},
+  IVA: {n:"IV-A Sub-Humid South",r:"500–900 mm",c:["maize","soybean","wheat","gram"]},
+  IVB: {n:"IV-B Humid Southern",r:"700–1000 mm",c:["maize","soybean","wheat","gram"]},
+  V:   {n:"V Hadoti South-East",r:"650–1000 mm",c:["soybean","maize","mustard","wheat","gram"]}
+};
+
+const DISTRICTS = [
+  {en:"Ajmer",hi:"अजमेर",z:"IIIA",b:"other"},{en:"Alwar",hi:"अलवर",z:"IIIB",b:"other"},{en:"Balotra",hi:"बालोतरा",z:"IA",b:"ms"},
+  {en:"Banswara",hi:"बांसवाड़ा",z:"IVB",b:"hm"},{en:"Baran",hi:"बारां",z:"V",b:"hm"},{en:"Barmer",hi:"बाड़मेर",z:"IA",b:"ms"},
+  {en:"Beawar",hi:"ब्यावर",z:"IIIA",b:"other"},{en:"Bharatpur",hi:"भरतपुर",z:"IIIB",b:"other"},{en:"Bhilwara",hi:"भीलवाड़ा",z:"IVA",b:"hm"},
+  {en:"Bikaner",hi:"बीकानेर",z:"IC",b:"ms"},{en:"Bundi",hi:"बूंदी",z:"V",b:"hm"},{en:"Chittorgarh",hi:"चित्तौड़गढ़",z:"IVA",b:"hm"},
+  {en:"Churu",hi:"चूरू",z:"IC",b:"ms"},{en:"Dausa",hi:"दौसा",z:"IIIA",b:"other"},{en:"Deeg",hi:"डीग",z:"IIIB",b:"other"},
+  {en:"Dholpur",hi:"धौलपुर",z:"IIIB",b:"other"},{en:"Didwana-Kuchaman",hi:"डीडवाना-कुचामन",z:"IIA",b:"ms"},{en:"Dungarpur",hi:"डूंगरपुर",z:"IVB",b:"hm"},
+  {en:"Hanumangarh",hi:"हनुमानगढ़",z:"IB",b:"other"},{en:"Jaipur",hi:"जयपुर",z:"IIIA",b:"other"},{en:"Jaisalmer",hi:"जैसलमेर",z:"IC",b:"ms"},
+  {en:"Jalore",hi:"जालोर",z:"IIB",b:"ms"},{en:"Jhalawar",hi:"झालावाड़",z:"V",b:"hm"},{en:"Jhunjhunu",hi:"झुंझुनू",z:"IIA",b:"ms"},
+  {en:"Jodhpur",hi:"जोधपुर",z:"IA",b:"ms"},{en:"Karauli",hi:"करौली",z:"IIIB",b:"other"},{en:"Khairthal-Tijara",hi:"खैरथल-तिजारा",z:"IIIB",b:"other"},
+  {en:"Kota",hi:"कोटा",z:"V",b:"hm"},{en:"Kotputli-Behror",hi:"कोटपूतली-बहरोड़",z:"IIIB",b:"other"},{en:"Nagaur",hi:"नागौर",z:"IIA",b:"ms"},
+  {en:"Pali",hi:"पाली",z:"IIB",b:"ms"},{en:"Phalodi",hi:"फलौदी",z:"IA",b:"ms"},{en:"Pratapgarh",hi:"प्रतापगढ़",z:"IVB",b:"hm"},
+  {en:"Rajsamand",hi:"राजसमंद",z:"IVA",b:"hm"},{en:"Salumbar",hi:"सलूंबर",z:"IVA",b:"hm"},{en:"Sawai Madhopur",hi:"सवाई माधोपुर",z:"IIIB",b:"other"},
+  {en:"Sikar",hi:"सीकर",z:"IIA",b:"ms"},{en:"Sirohi",hi:"सिरोही",z:"IIB",b:"ms"},{en:"Sri Ganganagar",hi:"श्रीगंगानगर",z:"IB",b:"other"},
+  {en:"Tonk",hi:"टोंक",z:"IIIA",b:"other"},{en:"Udaipur",hi:"उदयपुर",z:"IVA",b:"hm"}
+];
+
+const CROPS = [
   {
-    "relation": [
-      "delegate_permission/common.handle_all_urls"
+    id:"gram",icon:"🟡",name:{en:"Gram (Chana)",hi:"चना"},
+    info:{
+      win:"Oct – Nov",seed:28,spc:"30 × 10 cm",dur:"110–130 days",
+      var:"GNG-1581, GNG-2171, CSJ-515, RVG-202",yld:"6–10 Q/acre",
+      treat:{en:"Trichoderma viride (10 g/kg) or Carboxin 37.5% + Thiram 37.5% WS (2.5 g/kg seed) + Rhizobium/PSB",hi:"ट्राइकोडर्मा (10 ग्राम/किग्रा) या कार्बोक्सिन+थायरम (2.5 ग्राम/किग्रा बीज) + राइजोबियम"}
+    },
+    ferts:[
+      {n:{en:"DAP (18:46:0)",hi:"डी.ए.पी. (18:46:0)"},kg:35,bag:50,w:{en:"Basal furrow drill at sowing",hi:"बुवाई के समय कतार में"}},
+      {n:{en:"Gypsum / Bentonite Sulphur",hi:"जिप्सम / सल्फर"},kg:80,bag:50,w:{en:"Soil-test based basal before sowing",hi:"मृदा जांच अनुसार बुवाई पूर्व"}}
     ],
-    "target": {
-      "namespace": "android_app",
-      "package_name": "in.fasalpanna.app",
-      "sha256_cert_fingerprints": [
-        "PASTE_PWABUILDER_SIGNING_KEY_SHA256_HERE",
-        "OPTIONAL_PASTE_GOOGLE_PLAY_CONSOLE_APP_SIGNING_SHA256_HERE"
-      ]
-    }
+    sprays:[
+      {
+        id:"gram_pod_borer",cat:"holes",stg:"50–95 DAS",moa:"IRAC 28 / 6 / 22A",phi:"11–14d",
+        assetBase:"gram-pod-borer",cap:{en:"Chickpea pod bore hole by Helicoverpa",hi:"चने की फली पर हेलिकोवर्पा छेद"},
+        t:{en:"Pod Borer (Helicoverpa)",hi:"फली छेदक (इल्ली)"},
+        sym:{en:"Clean circular holes in green pods with larva head inside; hollowed seeds; early leaf scraping.",hi:"हरी फलियों में गोल छेद (इल्ली का सिर अंदर); खाली दाने व शुरुआती पत्ती खुरचन।"},
+        etl:{en:"1–2 early larvae/m row, 5–8 eggs/plant, or 4–5 moths/trap for 3 nights.",hi:"1–2 शुरुआती इल्ली/मीटर कतार या 4–5 पतंगे/फेरोमोन ट्रैप (लगातार 3 रात)।"},
+        sci:"Helicoverpa armigera",eppo:"HELIAR",ref:"ICAR-IIPR / NBAIR / CIB&RC",
+        look:{en:"Spodoptera defoliation (irregular leaf chewing without clean round pod holes); cutworms sever stems at ground level.",hi:"स्पॉडोप्टेरा (पत्तियों का अनियमित कटाव); कटवर्म पौधे को जमीन के पास से काटते हैं।"},
+        ipm:[
+          "Install 20–25 T-shaped bird perches/acre & 4–5 pheromone traps/acre at 45 DAS.",
+          "Early instar bio-spray: HaNPV 2.0% AS (100 LE/acre) or 5% NSKE / Azadirachtin 300 ppm (1 L/acre) in evening.",
+          "Rotate IRAC Group 28 (Chlorantraniliprole) with Group 6 (Emamectin) or Group 22A (Indoxacarb)."
+        ],
+        meds:[
+          {tech:"Chlorantraniliprole 18.5% SC",sub:"IRAC 28 • 11d PHI ref",acre:50,unit:"ml",water:200},
+          {tech:"Emamectin Benzoate 5% SG",sub:"IRAC 6 • 14d PHI ref",acre:90,unit:"g",water:200},
+          {tech:"Indoxacarb 14.5% SC",sub:"IRAC 22A • 14d PHI ref (alt)",acre:160,unit:"ml",water:200}
+        ]
+      },
+      {
+        id:"gram_wilt",cat:"wilt",stg:"Seedling–Pod",moa:"Seed + Soil IPM",phi:"N/A",
+        assetBase:"gram-wilt",cap:{en:"Fusarium wilt patches in chickpea",hi:"चने में उकठा (विल्ट) के लक्षण"},
+        t:{en:"Fusarium Wilt / Root Rot",hi:"उकठा / जड़ सड़न"},
+        sym:{en:"Drooping petioles, sudden drying in field patches; dark brown-black internal streak on splitting taproot.",hi:"पौधों का टुकड़ों में मुरझाकर सूखना; मुख्य जड़ चीरने पर अंदर काली-भूरी धारी।"},
+        etl:{en:"Preventive via seed treatment & rotation; pull out early wilted plants to limit inoculum.",hi:"बीज उपचार व फसल चक्र ही मुख्य बचाव; शुरुआती सूखे पौधे उखाड़कर नष्ट करें।"},
+        sci:"Fusarium oxysporum f. sp. ciceris",eppo:"FUSACI",ref:"SKRAU / IIPR / KVK",
+        look:{en:"Collar rot (white fungal threads & mustard-like bodies at soil line); dry root rot (brittle shredded black roots).",hi:"कॉलर रॉट (तने के पास सफेद फफूंद); ड्राई रूट रॉट (सूखी भुरभुरी काली जड़ें)।"},
+        ipm:[
+          "Mandatory seed coating: Trichoderma viride (10 g/kg) or Carboxin + Thiram (2.5 g/kg).",
+          "Deep summer ploughing in May–June; sow wilt-tolerant GNG-1581 / GNG-2171 / CSJ-515.",
+          "Avoid early sowing in warm October soils (>25°C)."
+        ],
+        meds:[
+          {tech:"Trichoderma enriched FYM drench / furrow",sub:"Bio-preventive • mix 2 kg in 100 kg moist FYM",acre:2000,unit:"g",water:0}
+        ]
+      }
+    ]
+  },
+  {
+    id:"wheat",icon:"🌾",name:{en:"Wheat (Gehu)",hi:"गेहूं"},
+    info:{
+      win:"1 Nov – 25 Nov",seed:40,spc:"20–22.5 cm row • 4–5 cm deep",dur:"120–135 days",
+      var:"DBW-187, DBW-222, HD-3086, HD-3226, Raj-4079",yld:"16–22 Q/acre",
+      treat:{en:"Tebuconazole 2% DS (1.5 g/kg seed) followed by Fipronil 5% SC (5 ml/kg) or Thiamethoxam 30% FS (3.3 ml/kg) for termite zones",hi:"टेबुकोनाज़ोल 2% DS (1.5 ग्राम/किग्रा) व दीमक क्षेत्र में फिप्रोनिल 5% SC (5 मिली/किग्रा बीज)"}
+    },
+    ferts:[
+      {n:{en:"DAP (18:46:0)",hi:"डी.ए.पी."},kg:50,bag:50,w:{en:"Basal drill at sowing",hi:"बुवाई के समय"}},
+      {n:{en:"Urea (Split 1 & 2)",hi:"यूरिया (2 किस्तों में)"},kg:90,bag:45,w:{en:"Half at CRI (21 DAS) + half at 40–45 DAS",hi:"पहली सिंचाई (21 दिन) व दूसरी सिंचाई पर"}},
+      {n:{en:"Zinc Sulphate 33%",hi:"जिंक सल्फेट 33%"},kg:5,bag:5,w:{en:"Basal in light sandy soils (do not mix directly with DAP)",hi:"रेतीली जमीन में बुवाई पर (DAP में सीधा न मिलाएं)"}}
+    ],
+    sprays:[
+      {
+        id:"wheat_yellow_rust",cat:"spots",stg:"50–90 DAS",moa:"FRAC 3 / 3+11",phi:"30d",
+        assetBase:"wheat-yellow-rust",cap:{en:"Yellow stripe rust pustules on wheat leaf",hi:"गेहूं की पत्ती पर पीला रतुआ"},
+        t:{en:"Yellow / Stripe Rust",hi:"पीला रतुआ (येलो रस्ट)"},
+        sym:{en:"Lemon-yellow powdery stripes parallel to leaf veins; yellow spores rub off onto fingers.",hi:"पत्तियों की नसों के साथ पीली पाउडर जैसी धारियां; छूने पर उंगली पीली होती है।"},
+        etl:{en:"Zero-delay trigger: spray initial patches (foci) immediately during cool humid spells.",hi:"पहला धब्बा (पैच) दिखते ही तुरंत स्प्रे करें; पूरे खेत में फैलने का इंतजार न करें।"},
+        sci:"Puccinia striiformis f. sp. tritici",eppo:"PUCCST",ref:"ICAR-IIWBR / CIB&RC",
+        look:{en:"Nitrogen or sulphur deficiency (uniform pale yellow leaves, no powdery pustules rubbing off).",hi:"नाइट्रोजन/सल्फर की कमी (पत्ती समान पीली पड़ती है, उंगली पर पाउडर नहीं लगता)।"},
+        ipm:[
+          "Scout shady border trees and low-lying moist strips every 5 days in Jan–Feb.",
+          "Spot-spray early foci plus a 5-metre buffer ring around infected patches.",
+          "Alternate triazoles (FRAC 3) with strobilurin premixes (FRAC 3+11) if second spray needed."
+        ],
+        meds:[
+          {tech:"Propiconazole 25% EC",sub:"FRAC 3 • 30d PHI ref",acre:200,unit:"ml",water:200},
+          {tech:"Tebuconazole 50% + Trifloxystrobin 25% WG",sub:"FRAC 3+11 • broad rust & blight ref",acre:120,unit:"g",water:200}
+        ]
+      },
+      {
+        id:"wheat_termite",cat:"wilt",stg:"20–80 DAS",moa:"IRAC 2B / 4A / 1B",phi:"Per label",
+        assetBase:"",cap:{en:"Termite damage in sandy soils",hi:"दीमक क्षति"},
+        t:{en:"Termites (Deemak)",hi:"दीमक प्रकोप"},
+        sym:{en:"Patchy drying of seedlings/tillers; plants pull out easily showing chewed roots & mud galleries.",hi:"टुकड़ों में पौधे सूखना; खींचने पर जड़ें कटी हुई व मिट्टी भरी मिलती हैं।"},
+        etl:{en:"Prevent via seed treatment in sandy soils; treat standing crop at first drying patches.",hi:"रेतीली मिट्टी में बीज उपचार अनिवार्य; खड़ी फसल में शुरुआती धब्बों पर सिंचाई के साथ उपचार।"},
+        sci:"Odontotermes obesus / Microtermes obesi",eppo:"ODONOB",ref:"SKNAU Jobner / KVK",
+        look:{en:"Root aphid or moisture stress (roots intact without mud tunnels).",hi:"जड़ माहू या सूखा (जड़ें कटी नहीं होतीं व मिट्टी की नलियां नहीं दिखतीं)।"},
+        ipm:[
+          "Use only fully decomposed FYM; raw dung attracts severe termite attack.",
+          "Pre-sowing seed coat with Fipronil 5% SC (5 ml/kg) is far cheaper than standing-crop drench."
+        ],
+        meds:[
+          {tech:"Chlorpyrifos 20% EC (with irrigation sand/water)",sub:"IRAC 1B • standing crop soil application ref",acre:1500,unit:"ml",water:0}
+        ]
+      }
+    ]
+  },
+  {
+    id:"mustard",icon:"🌼",name:{en:"Mustard (Sarson)",hi:"सरसों"},
+    info:{
+      win:"10 Oct – 25 Oct",seed:1.5,spc:"30–45 × 10–15 cm",dur:"110–135 days",
+      var:"RH-749, RH-725, Giriraj (DRMR-IJ-31), DRMR-2017-15",yld:"7–11 Q/acre",
+      treat:{en:"Metalaxyl 35% WS (6 g/kg) for white rust + Imidacloprid 70% WS (5 g/kg) against painted bug",hi:"मेटालैक्सिल 35% WS (6 ग्राम/किग्रा) + इमिडाक्लोप्रिड 70% WS (5 ग्राम/किग्रा बीज)"}
+    },
+    ferts:[
+      {n:{en:"SSP (16% P, 11% S) or DAP",hi:"एस.एस.पी. या डी.ए.पी."},kg:100,bag:50,w:{en:"SSP preferred in oilseeds (or 35 kg DAP + 10 kg Sulphur)",hi:"तिलहन में SSP बेहतर (या 35 किग्रा DAP + 10 किग्रा सल्फर)"}},
+      {n:{en:"Urea",hi:"यूरिया"},kg:45,bag:45,w:{en:"Split at first irrigation (30–35 DAS)",hi:"पहली सिंचाई (30–35 दिन) पर"}}
+    ],
+    sprays:[
+      {
+        id:"mustard_aphid",cat:"bugs",stg:"50–85 DAS",moa:"IRAC 4A / 1B",phi:"21–35d",
+        assetBase:"mustard-aphid",cap:{en:"Mustard aphid colony on flowering twig",hi:"सरसों की टहनी पर माहू (चेपा)"},
+        t:{en:"Mustard Aphid (Chepa / Mahu)",hi:"माहू / चेपा"},
+        sym:{en:"Clusters of greenish-grey soft aphids covering buds, flowers, and pods; sticky honeydew & stunting.",hi:"फूलों की टहनियों व फलियों पर हरे-भूरे माहू का घना जमाव व चिपचिपापन।"},
+        etl:{en:"20–25 aphids per 10 cm central shoot or >20% plants infested across 5 field spots.",hi:"10 सेमी ऊपरी टहनी पर 20–25 माहू या 20% से अधिक पौधे प्रभावित।"},
+        sci:"Lipaphis erysimi",eppo:"LIPAER",ref:"ICAR-DRMR Bharatpur / CIB&RC",
+        look:{en:"Frost injury or painted bug sucking spots without soft aphid colonies.",hi:"पाला नुकसान या पेंटेड बग के सफेद धब्बे।"},
+        ipm:[
+          "Timely October sowing escapes peak January aphid wave; clip & destroy early infested border twigs.",
+          "Install 10–12 yellow sticky traps/acre; conserve ladybird beetles (Coccinella).",
+          "CRITICAL BEE RULE: Spray strictly after 3:30 PM when honeybee foraging stops."
+        ],
+        meds:[
+          {tech:"Thiamethoxam 25% WG",sub:"IRAC 4A • 21d PHI ref (spray evening only)",acre:40,unit:"g",water:180},
+          {tech:"Imidacloprid 17.8% SL",sub:"IRAC 4A • 40d PHI ref",acre:55,unit:"ml",water:200},
+          {tech:"Dimethoate 30% EC",sub:"IRAC 1B • 35d PHI ref (alt group)",acre:250,unit:"ml",water:200}
+        ]
+      },
+      {
+        id:"mustard_painted_bug",cat:"bugs",stg:"0–25 DAS",moa:"IRAC 1B / 4A",phi:"Per label",
+        assetBase:"",cap:{en:"Painted bug at seedling emergence",hi:"अंकुरण पर पेंटेड बग"},
+        t:{en:"Painted Bug (Dholia)",hi:"पेंटेड बग (धोलिया कीट)"},
+        sym:{en:"Black-and-orange bugs suck sap from young cotyledons; leaves turn white-spotted and dry up.",hi:"काले-नारंगी धब्बेदार कीट नन्हे पौधों का रस चूसकर उन्हें सुखा देते हैं।"},
+        etl:{en:"1 or more bugs per seedling row meter during hot dry October emergence.",hi:"गर्म अक्टूबर में अंकुरण के समय 1 कीट/मीटर दिखने पर तुरंत बचाव।"},
+        sci:"Bagrada hilaris",eppo:"BAGRHI",ref:"ICAR-DRMR / KVK",
+        look:{en:"Flea beetle shot-holes or damping-off seedling rot.",hi:"पिस्सू भृंग के छोटे छेद या जड़ गलन।"},
+        ipm:[
+          "Clear threshing floor & bund weeds; apply light early irrigation if soil is dry.",
+          "Imidacloprid 70% WS seed treatment protects emerging crop for first 2–3 weeks."
+        ],
+        meds:[
+          {tech:"Malathion 50% EC",sub:"IRAC 1B • seedling rescue spray ref",acre:400,unit:"ml",water:160}
+        ]
+      }
+    ]
+  },
+  {
+    id:"maize",icon:"🌽",name:{en:"Maize (Makka)",hi:"मक्का"},
+    info:{
+      win:"20 Jun – 15 Jul",seed:8,spc:"60 × 20 cm",dur:"90–110 days",
+      var:"Pratap Makka-9, HQPM-1, Bio-9637, regional hybrids",yld:"15–24 Q/acre",
+      treat:{en:"Cyantraniliprole 19.8% + Thiamethoxam 19.8% FS (6 ml/kg seed) against early Fall Armyworm",hi:"सायनट्रानिलिप्रोल + थायोमेथोक्साम FS (6 मिली/किग्रा बीज) फॉल आर्मीवर्म बचाव हेतु"}
+    },
+    ferts:[
+      {n:{en:"DAP (18:46:0)",hi:"डी.ए.पी."},kg:50,bag:50,w:{en:"Basal at sowing",hi:"बुवाई पर"}},
+      {n:{en:"Urea (2 Splits)",hi:"यूरिया (2 किस्त)"},kg:80,bag:45,w:{en:"Knee-high (25 DAS) & pre-tasseling (45–50 DAS)",hi:"घुटने तक ऊंचाई (25 दिन) व झंडा निकलने से पूर्व"}}
+    ],
+    sprays:[
+      {
+        id:"maize_faw",cat:"holes",stg:"15–50 DAS",moa:"IRAC 6 / 28 / 5",phi:"25–30d",
+        assetBase:"maize-faw",cap:{en:"Fall armyworm frass & ragged whorl holes",hi:"मक्का गोभ में फॉल आर्मीवर्म व बुरादा"},
+        t:{en:"Fall Armyworm (FAW)",hi:"फॉल आर्मीवर्म"},
+        sym:{en:"Translucent window-paning on young leaves, ragged whorl holes, and wet sawdust-like frass deep in whorl.",hi:"पत्तियों पर पारदर्शी झिल्ली, गोभ में बड़े कटे छेद व गीले लकड़ी के बुरादे जैसा मल।"},
+        etl:{en:"5% damaged plants at early whorl (15–30 DAS) or 10–15% at mid-whorl.",hi:"शुरुआती गोभ अवस्था में 5% या मध्यम अवस्था में 10–15% पौधे प्रभावित।"},
+        sci:"Spodoptera frugiperda",eppo:"LAPHFR",ref:"DPPQ&S / ICAR-IIMR / MPUAT",
+        look:{en:"Maize stem borer (Chilo partellus): neat horizontal row of pin-holes across unrolled leaf & dead-heart.",hi:"तना छेदक: खुली पत्ती पर सीधी लाइन में बारीक छेद व सूखी गोभ (डेड-हार्ट)।"},
+        ipm:[
+          "Direct solid cone nozzle straight down into the central leaf whorl so solution reaches hiding larva.",
+          "Install 5 FAW pheromone traps/acre; use 5% NSKE or Metarhizium rileyi at first egg/window-pane stage.",
+          "Do not repeat the same IRAC group in consecutive sprays."
+        ],
+        meds:[
+          {tech:"Emamectin Benzoate 5% SG",sub:"IRAC 6 • 25d PHI ref (direct into whorl)",acre:90,unit:"g",water:200},
+          {tech:"Chlorantraniliprole 18.5% SC",sub:"IRAC 28 • 25d PHI ref",acre:80,unit:"ml",water:200},
+          {tech:"Spinetoram 11.7% SC",sub:"IRAC 5 • 30d PHI ref (rotation option)",acre:100,unit:"ml",water:200}
+        ]
+      }
+    ]
+  },
+  {
+    id:"groundnut",icon:"🥜",name:{en:"Groundnut",hi:"मूंगफली"},
+    info:{
+      win:"Jun – Early Jul",seed:35,spc:"30 × 10 cm",dur:"110–130 days",
+      var:"RG-382, HNG-10, HNG-69, TG-37A, Girnar-4",yld:"8–14 Q/acre",
+      treat:{en:"Tebuconazole 2% DS (1.5 g/kg) against collar rot + Imidacloprid 600 FS (2 ml/kg) / Chlorpyrifos in white-grub belts",hi:"कॉलर रॉट हेतु टेबुकोनाज़ोल (1.5 ग्राम/किग्रा) + सफेद लट क्षेत्र में कीटनाशी बीज उपचार"}
+    },
+    ferts:[
+      {n:{en:"SSP or DAP",hi:"एस.एस.पी. या डी.ए.पी."},kg:45,bag:50,w:{en:"Basal at sowing",hi:"बुवाई पर"}},
+      {n:{en:"Gypsum (Calcium + Sulphur)",hi:"जिप्सम"},kg:100,bag:50,w:{en:"Hoeing at flowering/pegging (35–40 DAS) for bold pod fill",hi:"फूल/सुई बनते समय (35–40 दिन) दाना भराव हेतु"}}
+    ],
+    sprays:[
+      {
+        id:"groundnut_tikka",cat:"spots",stg:"35–85 DAS",moa:"FRAC 3 / M03",phi:"16–34d",
+        assetBase:"groundnut-tikka",cap:{en:"Tikka leaf spots with yellow halo",hi:"मूंगफली में टिक्का पत्ती धब्बा"},
+        t:{en:"Tikka / Early & Late Leaf Spot",hi:"टिक्का रोग (पत्ती धब्बा)"},
+        sym:{en:"Dark brown circular spots with yellow halo on upper leaf (early) or black spots underneath causing defoliation.",hi:"पत्तियों पर पीले घेरे वाले गहरे भूरे-काले गोल धब्बे व समय से पहले पत्ती झड़ना।"},
+        etl:{en:"10–15% lower canopy leaves showing spots during humid August–September spells.",hi:"निचली पत्तियों पर 10–15% धब्बे दिखते ही सुरक्षात्मक छिड़काव।"},
+        sci:"Passalora personata / P. arachidicola",eppo:"MYCOAR",ref:"ICAR-DGR / SKRAU Bikaner",
+        look:{en:"Groundnut rust (orange-red pustules on lower surface; leaves dry but stay attached).",hi:"मूंगफली रतुआ (पत्ती के नीचे लाल-नारंगी दाने; सूखी पत्ती तने से चिपकी रहती है)।"},
+        ipm:[
+          "Use 200–225 L water/acre so spray penetrates down to shaded lower leaves.",
+          "Rotate systemic triazole (FRAC 3) with multi-site contact fungicide (FRAC M03)."
+        ],
+        meds:[
+          {tech:"Difenoconazole 25% EC",sub:"FRAC 3 • 34d PHI ref",acre:200,unit:"ml",water:200},
+          {tech:"Metiram 70% WG",sub:"FRAC M03 • 16d PHI ref",acre:800,unit:"g",water:220},
+          {tech:"Tebuconazole 25.9% EC",sub:"FRAC 3 • collar/stem rot & tikka ref",acre:200,unit:"ml",water:200}
+        ]
+      }
+    ]
+  },
+  {
+    id:"soybean",icon:"🫘",name:{en:"Soybean",hi:"सोयाबीन"},
+    info:{
+      win:"25 Jun – 10 Jul",seed:30,spc:"30–45 × 5–8 cm • 3 cm deep",dur:"90–105 days",
+      var:"JS-2034, JS-2069, RKS-113, NRC-138, JS-9560",yld:"6–10 Q/acre",
+      treat:{en:"Penflufen + Trifloxystrobin or Carboxin + Thiram (2 g/kg) + Thiamethoxam 30% FS (10 ml/kg) + Bradyrhizobium",hi:"फफूंदनाशी (2 ग्राम/किग्रा) + थायोमेथोक्साम 30% FS (10 मिली/किग्रा) + राइजोबियम कल्चर"}
+    },
+    ferts:[
+      {n:{en:"DAP (18:46:0)",hi:"डी.ए.पी."},kg:35,bag:50,w:{en:"Basal at sowing",hi:"बुवाई पर"}},
+      {n:{en:"Bentonite Sulphur 90%",hi:"बेंटोनाइट सल्फर 90%"},kg:8,bag:10,w:{en:"Basal in black Hadoti soils",hi:"हाड़ौती की काली मिट्टी में बुवाई पर"}}
+    ],
+    sprays:[
+      {
+        id:"soybean_pod_bug",cat:"bugs",stg:"25–75 DAS",moa:"IRAC 28 / 3A+4A",phi:"Per label",
+        assetBase:"soybean-pod-bug",cap:{en:"Girdle beetle ring & pod bug shriveling",hi:"सोयाबीन गर्डल बीटल छल्ला व फली क्षति"},
+        t:{en:"Girdle Beetle & Pod Sucking Bugs",hi:"गर्डल बीटल (चक्र भृंग) व फली कीट"},
+        sym:{en:"Two parallel ring cuts (girdles) on petiole/stem causing top trifoliate leaf to hang dry; flat shriveled pods.",hi:"डंठल/तने पर दो समानांतर गोल छल्ले जिससे ऊपरी पत्ती लटककर सूखती है; पिचकी फलियां।"},
+        etl:{en:"5% plants showing fresh stem/petiole girdles or 2+ pod bugs/m row.",hi:"5% पौधों में छल्ला लक्षण या 2 फली कीट प्रति मीटर कतार।"},
+        sci:"Obereopsis brevis / Riptortus linearis",eppo:"OBERBR",ref:"ICAR-IISR / AU Kota",
+        look:{en:"Yellow Mosaic Virus (bright yellow mosaic mottling spread by whitefly, no physical ring cut on stem).",hi:"पीला मोज़ेक वायरस (सफेद मक्खी जनित पीली चितकबरी पत्तियां, तने पर कट का छल्ला नहीं)।"},
+        ipm:[
+          "Pinch off and destroy freshly girdled drooping petioles below the lower ring weekly before grub bores down.",
+          "Maintain broad-bed furrow (BBF) drainage in Hadoti black cotton soils."
+        ],
+        meds:[
+          {tech:"Chlorantraniliprole 18.5% SC",sub:"IRAC 28 • girdle beetle & semilooper ref",acre:60,unit:"ml",water:200},
+          {tech:"Thiacloprid 21.7% SC",sub:"IRAC 4A • girdle beetle label ref",acre:250,unit:"ml",water:200}
+        ]
+      }
+    ]
+  },
+  {
+    id:"bajra",icon:"🌾",name:{en:"Bajra",hi:"बाजरा"},
+    info:{
+      win:"Onset of Monsoon (Jun–Jul)",seed:1.6,spc:"45 × 12–15 cm • 2–3 cm",dur:"75–85 days",
+      var:"HHB-67 Improved, MPMH-17, RHB-177, RHB-233, HHB-299",yld:"6–12 Q/acre",
+      treat:{en:"Metalaxyl 35% WS (6 g/kg seed) against Downy Mildew; brine floatation (20% salt) if ergot sclerotia suspected",hi:"जोगिया बचाव हेतु मेटालैक्सिल 35% WS (6 ग्राम/किग्रा बीज); अरगट सफाई हेतु 20% नमक घोल"}
+    },
+    ferts:[
+      {n:{en:"DAP (18:46:0)",hi:"डी.ए.पी."},kg:25,bag:50,w:{en:"Basal at sowing",hi:"बुवाई पर"}},
+      {n:{en:"Urea",hi:"यूरिया"},kg:30,bag:45,w:{en:"25–30 DAS only when soil has adequate rain moisture",hi:"25–30 दिन पर (बारिश की पर्याप्त नमी होने पर ही)"}}
+    ],
+    sprays:[
+      {
+        id:"bajra_downy_mildew",cat:"spots",stg:"20–50 DAS",moa:"FRAC 4 / 4+M03",phi:"Per label",
+        assetBase:"bajra-downy-mildew",cap:{en:"Green ear leafy distortion on bajra",hi:"बाजरा जोगिया (ग्रीन ईयर) रोग"},
+        t:{en:"Downy Mildew (Green Ear / Jogiya)",hi:"जोगिया / हरित बाली रोग"},
+        sym:{en:"Pale chlorotic leaf streaks with white downy growth below; earhead turns into twisted green leafy broom.",hi:"पत्तियों पर पीली धारियां व नीचे सफेद फफूंद; बाली दानों की जगह हरी पत्तियों का गुच्छा बनती है।"},
+        etl:{en:"Uproot and bury infected tillers before 30 DAS; spray surrounding crop if humid weather persists.",hi:"30 दिन से पहले रोगी पौधे उखाड़कर दबाएं व नमी रहने पर सुरक्षात्मक स्प्रे करें।"},
+        sci:"Sclerospora graminicola",eppo:"SCLGGR",ref:"ICAR-CAZRI / AU Jodhpur",
+        look:{en:"Smut (greenish-black powder sacs in grains) or Ergot (pink sticky droplets).",hi:"कांगियारी/स्मट (काले पाउडर के दाने) या अरगट (गुलाबी चिपचिपा स्राव)।"},
+        ipm:[
+          "Certified hybrid seed pre-treated with Metalaxyl 35% WS (6 g/kg) is the #1 defence.",
+          "Never save farm seed from a field that showed Green Ear plants."
+        ],
+        meds:[
+          {tech:"Metalaxyl 8% + Mancozeb 64% WP",sub:"FRAC 4+M03 • foliar check at 25–30 DAS ref",acre:500,unit:"g",water:200}
+        ]
+      },
+      {
+        id:"bajra_ergot",cat:"bugs",stg:"45–65 DAS",moa:"FRAC M03",phi:"Per label",
+        assetBase:"bajra-ergot",cap:{en:"Pink honeydew & dark sclerotia on bajra ear",hi:"बाजरा बाली पर अरगट शहद-बूंद व काले दाने"},
+        t:{en:"Ergot (Chepa / Honeydew)",hi:"अरगट (चेपा) रोग"},
+        sym:{en:"Pinkish-brown sticky honeydew oozing from florets, hardening into dark horn-like toxic sclerotia.",hi:"फूल अवस्था में बाली से गुलाबी चिपचिपा रस निकलना जो बाद में काले कड़क जहरीले दानों में बदलता है।"},
+        etl:{en:"Preventive spray at boot/early flowering if cloudy drizzle continues for >3 days.",hi:"बाली निकलते समय लगातार बादल/बूंदाबांदी रहने पर शुरुआती बचाव स्प्रे।"},
+        sci:"Claviceps fusiformis",eppo:"CLAVFU",ref:"AICRP Pearl Millet / KVK",
+        look:{en:"Morning dew or harmless pollen shedding (not sticky pink or hardening into black pegs).",hi:"सामान्य सुबह की ओस या पीला पराग (चिपचिपा गुलाबी नहीं होता)।"},
+        ipm:[
+          "FOOD/FODDER WARNING: Never feed ergot-contaminated grain to humans or livestock (causes ergotism).",
+          "Float seed in 10–20% salt water to skim off floating black sclerotia before sowing."
+        ],
+        meds:[
+          {tech:"Mancozeb 75% WP",sub:"FRAC M03 • early bloom preventive ref",acre:500,unit:"g",water:200}
+        ]
+      }
+    ]
+  },
+  {
+    id:"guar",icon:"🫛",name:{en:"Guar",hi:"ग्वार"},
+    info:{
+      win:"1 Jul – 25 Jul",seed:6,spc:"30–45 × 10–15 cm",dur:"90–105 days",
+      var:"RGC-936, RGC-1003, RGC-1038, RGC-1066, HG-563",yld:"4–8 Q/acre",
+      treat:{en:"Carbendazim/Trichoderma seed coat + Rhizobium & PSB culture (avoid mixing chemical fungicide simultaneously with live bacteria)",hi:"फफूंदनाशी उपचार के बाद सूखने पर राइजोबियम व PSB कल्चर से उपचारित करें"}
+    },
+    ferts:[
+      {n:{en:"DAP (18:46:0)",hi:"डी.ए.पी."},kg:20,bag:50,w:{en:"Basal at sowing (legume fixes own N)",hi:"बुवाई पर (दलहनी फसल स्वयं नाइट्रोजन बनाती है)"}},
+      {n:{en:"Gypsum",hi:"जिप्सम"},kg:60,bag:50,w:{en:"Pre-sowing in arid sandy soils",hi:"रेतीली जमीन में बुवाई पूर्व"}}
+    ],
+    sprays:[
+      {
+        id:"guar_bacterial_blight",cat:"spots",stg:"35–70 DAS",moa:"Copper + Bactericide ref",phi:"Per label",
+        assetBase:"guar-bacterial-blight",cap:{en:"V-shaped marginal blight lesions on guar leaf",hi:"ग्वार पत्ती पर V-आकार जीवाणु झुलसा"},
+        t:{en:"Bacterial Leaf Blight",hi:"जीवाणु पत्ती झुलसा (बैक्टीरियल ब्लाइट)"},
+        sym:{en:"Water-soaked spots starting at leaf edges expanding into dark brown V-shaped blotches; black stem streaks.",hi:"पत्तियों के किनारों से शुरू होकर V-आकार के गहरे भूरे धब्बे व तने पर काली धारियां।"},
+        etl:{en:"Spray at first post-rain lesions; avoid walking or weeding in wet dew-covered crop.",hi:"बारिश बाद शुरुआती धब्बे दिखते ही स्प्रे करें; गीली फसल में निराई-गुड़ाई न करें।"},
+        sci:"Xanthomonas axonopodis pv. cyamopsidis",eppo:"XANTCY",ref:"SKRAU Bikaner / CAZRI",
+        look:{en:"Alternaria leaf spot (concentric target rings inside leaf blade) or white powdery mildew.",hi:"अल्टरनेरिया धब्बा (गोल छल्लेदार निशान) या छाछ्या सफेद पाउडर।"},
+        ipm:[
+          "Use certified blight-free seed; hot-water or approved seed treatment reduces primary carryover.",
+          "Check current state KVK / CIB&RC guidance on antibiotic bactericide restrictions before tank-mixing."
+        ],
+        meds:[
+          {tech:"Copper Oxychloride 50% WP",sub:"FRAC M01 • contact copper protection ref",acre:500,unit:"g",water:200}
+        ]
+      },
+      {
+        id:"guar_powdery_mildew",cat:"spots",stg:"50–85 DAS",moa:"FRAC M02 / 3",phi:"Per label",
+        assetBase:"guar-powdery-mildew",cap:{en:"White powdery fungal patches on guar leaves",hi:"ग्वार की पत्तियों पर छाछ्या (सफेद पाउडर)"},
+        t:{en:"Powdery Mildew (Chhachhiya)",hi:"छाछ्या रोग (पाउडरी मिल्ड्यू)"},
+        sym:{en:"White flour-like powdery patches spreading over upper/lower leaves and young pods during dry warm spells.",hi:"सूखे-गर्म मौसम में पत्तियों व फलियों पर सफेद आटे जैसा फफूंद पाउडर फैलना।"},
+        etl:{en:"Act when white patches appear on 5–10% lower-middle canopy leaves.",hi:"निचली-मध्यम पत्तियों पर 5–10% सफेद धब्बे दिखते ही छिड़काव।"},
+        sci:"Leveillula taurica",eppo:"LEVETA",ref:"SKRAU / KVK",
+        look:{en:"Roadside sand/dust settling on leaves (wipes clean without yellow fungal lesion beneath).",hi:"पत्तियों पर जमी धूल (पोंछने पर नीचे पीला रोगग्रस्त निशान नहीं होता)।"},
+        ipm:[
+          "Do not spray Wettable Sulphur when afternoon temperatures exceed 35°C to avoid leaf scorch.",
+          "Rotate M02 sulphur with systemic FRAC 3 triazole if disease recurs."
+        ],
+        meds:[
+          {tech:"Wettable Sulphur 80% WP",sub:"FRAC M02 • spray in cool morning/evening",acre:600,unit:"g",water:200},
+          {tech:"Hexaconazole 5% EC",sub:"FRAC 3 • systemic alternative ref",acre:200,unit:"ml",water:200}
+        ]
+      }
+    ]
   }
-]
+];
+
+const SAFETY_RULES = {
+  en:[
+    "<strong>1. Water Volume Matters:</strong> Use 180–200 L water/acre (12–13 pumps of 15 L) for full canopy coverage. Low water causes leaf burn and poor pest control.",
+    "<strong>2. Clean Mixing Order (W-A-L-E):</strong> Fill tank half with clean water → Wettable Powders (WP/WG) → Agitate → Liquid SC/SL → EC formulations → Top up water.",
+    "<strong>3. Pollinator & Timing Rule:</strong> In Mustard, Gram, and Guar bloom, spray strictly after 3:30 PM to protect honeybees and avoid midday evaporation (>35°C).",
+    "<strong>4. Resistance Rotation:</strong> Check the IRAC / FRAC group badge on each card. Avoid repeating the same group number back-to-back.",
+    "<strong>5. Tank-Mix Caution:</strong> Do not blindly mix herbicides, copper fungicides, micronutrients, and emulsifiable insecticides together without checking label compatibility.",
+    "<strong>6. Operator & Cattle Safety:</strong> Wear mask, gloves, and full sleeves; spray with wind at your back; strictly observe PHI waiting days before cutting green fodder or harvesting."
+  ],
+  hi:[
+    "<strong>1. पानी की सही मात्रा:</strong> प्रति एकड़ 180–200 लीटर पानी (15 लीटर की 12–13 टंकी) जरूर लगाएं। कम पानी से पत्ती जलने व दवा बेअसर रहने का खतरा रहता है।",
+    "<strong>2. घोल बनाने का सही क्रम:</strong> आधी टंकी साफ पानी भरें → पहले पाउडर/दानेदार दवा (WP/WG) घोलें → फिर गाढ़ा तरल (SC/SL) → अंत में EC दवा मिलाकर पानी पूरा करें।",
+    "<strong>3. मधुमक्खी व समय नियम:</strong> सरसों, चना व ग्वार में फूल अवस्था पर शाम 3:30 बजे बाद ही स्प्रे करें ताकि मित्र मधुमक्खियां सुरक्षित रहें व तेज धूप में दवा न उड़े।",
+    "<strong>4. ग्रुप बदलकर स्प्रे करें:</strong> कार्ड पर लिखे IRAC / FRAC नंबर देखें। लगातार दो बार एक ही ग्रुप की दवा न दोहराएं।",
+    "<strong>5. गलत मिश्रण से बचें:</strong> कॉपर फफूंदनाशी, खरपतवारनाशी, जिंक/माइक्रोन्यूट्रिएंट व कीटनाशी को बिना लेबल जांचे एक साथ टंकी में न मिलाएं।",
+    "<strong>6. सुरक्षा व चारा नियम (PHI):</strong> हवा की दिशा में मुंह रखकर मास्क/दस्ताने पहनकर स्प्रे करें। कार्ड पर लिखे PHI दिनों से पहले हरा चारा पशुओं को न खिलाएं।"
+  ]
+};
+
+let prefs = JSON.parse(localStorage.getItem("kg_rj_prefs_v2") || "{}");
+let lang = prefs.lang || "en";
+let belt = prefs.belt || "all";
+let cropId = prefs.cropId || "gram";
+let tab = "spray";
+let triageFilter = "all";
+const localPreview = JSON.parse(localStorage.getItem("kg_rj_smart_v1") || "{}");
+const openDeep = {};
+
+function savePrefs(){
+  const distEl = document.getElementById("dist");
+  prefs = {
+    lang, belt, cropId,
+    dist: distEl ? distEl.value : "Jaipur",
+    area: document.getElementById("area").value,
+    unit: document.getElementById("unit").value,
+    tank: document.getElementById("tank").value
+  };
+  localStorage.setItem("kg_rj_prefs_v2", JSON.stringify(prefs));
+}
+
+function applyLangChrome(){
+  document.getElementById("langBtn").textContent = lang==="en" ? "हिंदी" : "English";
+  document.getElementById("hTitle").textContent = lang==="en" ? "Kisan Guide — Rajasthan" : "किसान गाइड — राजस्थान";
+  document.getElementById("hSub").textContent = lang==="en" ? "41 Districts • 8 Core Crops • Field & Counter Ready" : "41 जिले • 8 प्रमुख फसलें • खेत व काउंटर गाइड";
+  document.getElementById("lDist").textContent = lang==="en" ? "District (Rajasthan)" : "जिला (राजस्थान)";
+  document.getElementById("lArea").textContent = lang==="en" ? "Field Size" : "खेत का आकार";
+  document.getElementById("lPump").textContent = lang==="en" ? "Spray Tank Size" : "स्प्रे टंकी";
+  document.getElementById("printLbl").textContent = lang==="en" ? "Print Slip" : "पर्ची प्रिंट";
+  document.getElementById("t-spray").textContent = lang==="en" ? "💊 Spray" : "💊 दवा / स्प्रे";
+  document.getElementById("t-fert").textContent = lang==="en" ? "🧪 Fertilizer" : "🧪 खाद";
+  document.getElementById("t-info").textContent = lang==="en" ? "🌱 Seed & Info" : "🌱 बीज व बुवाई";
+  document.getElementById("t-safe").textContent = lang==="en" ? "🛡️ Spray Rules" : "🛡️ स्प्रे नियम";
+  document.getElementById("qSearch").placeholder = lang==="en"
+    ? "Search pest, symptom, or medicine (e.g. rust, फली, aphid, emamectin)..."
+    : "कीट, रोग, लक्षण या दवा खोजें (जैसे: रतुआ, फली, माहू, इमामेक्टिन)...";
+}
+
+function populateDist(){
+  const sel = document.getElementById("dist");
+  const prev = sel.value || prefs.dist || "Jaipur";
+  const list = DISTRICTS.filter(d => belt==="all" || d.b===belt);
+  sel.innerHTML = list.map(d => `<option value="${d.en}">${lang==="en"?d.en:d.hi} (${d.z})</option>`).join("");
+  if(list.some(d => d.en===prev)) sel.value = prev;
+  else if(belt==="ms") sel.value = "Nagaur";
+  else if(belt==="hm") sel.value = "Kota";
+}
+
+function setBelt(b){
+  belt = b;
+  document.querySelectorAll(".belt").forEach(x => x.classList.remove("on"));
+  const btn = document.getElementById("b-"+b);
+  if(btn) btn.classList.add("on");
+  populateDist(); savePrefs(); render();
+}
+
+function setTab(t){
+  tab = t;
+  document.querySelectorAll(".tab").forEach(x => x.classList.remove("on"));
+  document.getElementById("t-"+t).classList.add("on");
+  render();
+}
+
+function selectCrop(id){
+  cropId = id;
+  triageFilter = "all";
+  savePrefs();
+  render();
+}
+
+function clearSearch(){
+  document.getElementById("qSearch").value = "";
+  render();
+}
+
+function toggleDeep(id){
+  openDeep[id] = !openDeep[id];
+  const el = document.getElementById("deep-"+id);
+  if(el) el.classList.toggle("open", !!openDeep[id]);
+}
+
+function toggleLang(){
+  lang = lang==="en" ? "hi" : "en";
+  applyLangChrome();
+  populateDist();
+  savePrefs();
+  render();
+}
+
+function savePreview(id, inp){
+  const f = inp.files[0]; if(!f) return;
+  const r = new FileReader();
+  r.onload = e => {
+    localPreview[id] = e.target.result;
+    try { localStorage.setItem("kg_rj_smart_v1", JSON.stringify(localPreview)); } catch(err){}
+    render();
+  };
+  r.readAsDataURL(f);
+}
+
+/* Auto-resolves .webp, .webp.jpeg, .webp.webp, .jpg in assets/ or root so GitHub uploads work immediately */
+function candidatePaths(base){
+  if(!base) return [];
+  const v = `?v=${ASSET_VERSION}`;
+  return [
+    `./assets/${base}.webp${v}`,
+    `./assets/${base}.webp.jpeg${v}`,
+    `./assets/${base}.webp.webp${v}`,
+    `./assets/${base}.jpg${v}`,
+    `./assets/${base}.jpeg${v}`,
+    `./${base}.webp${v}`,
+    `./${base}.webp.jpeg${v}`,
+    `./${base}.webp.webp${v}`
+  ];
+}
+
+function fallbackHtml(s){
+  return `<div class="img-wrap sym-fallback">
+    <div class="sym-fb-head"><strong>${lang==="en"?"Field Scouting Cue":"खेत पहचान संकेत"}</strong><span>${s.stg}</span></div>
+    <div class="sym-fb-grid">
+      <div><small>${lang==="en"?"Target":"वैज्ञानिक नाम"}</small><b><em>${s.sci}</em></b></div>
+      <div><small>${lang==="en"?"What to check":"क्या जांचें"}</small><b>${s.sym[lang]}</b></div>
+    </div>
+  </div>`;
+}
+
+function renderTriageBar(){
+  const bar = document.getElementById("triageBar");
+  const sw = document.getElementById("searchWrap");
+  if(tab!=="spray"){
+    bar.style.display = "none";
+    sw.style.display = "none";
+    return;
+  }
+  bar.style.display = "grid";
+  sw.style.display = "block";
+  const opts = [
+    ["all",   lang==="en"?"All Cues":"सभी लक्षण"],
+    ["holes", lang==="en"?"🕳️ Holes / Chewed":"🕳️ छेद / कटाव"],
+    ["spots", lang==="en"?"🟤 Spots / Powder":"🟤 धब्बे / पाउडर"],
+    ["wilt",  lang==="en"?"🥀 Wilt / Root":"🥀 सूखना / जड़"],
+    ["bugs",  lang==="en"?"🐛 Bugs / Sticky":"🐛 कीट / चिपचिपा"]
+  ];
+  bar.innerHTML = opts.map(([k,lbl]) =>
+    `<button class="tr-btn ${triageFilter===k?"on":""}" onclick="triageFilter='${k}';render()">${lbl}</button>`
+  ).join("");
+}
+
+function render(){
+  const dist = DISTRICTS.find(d => d.en===document.getElementById("dist").value) || DISTRICTS[0];
+  const z = ZONES[dist.z];
+  const rawArea = parseFloat(document.getElementById("area").value) || 0;
+  const unitMult = parseFloat(document.getElementById("unit").value) || 1;
+  const unitText = document.getElementById("unit").selectedOptions[0].text;
+  const a = rawArea * unitMult;
+  const tankL = parseFloat(document.getElementById("tank").value) || 15;
+
+  document.getElementById("zoneStrip").textContent = `${z.n} • ${lang==="en"?"Normal Rain":"सामान्य वर्षा"}: ${z.r} • (${a.toFixed(2)} Acre eq.)`;
+  document.getElementById("printMeta").textContent = `District: ${dist.en} (${z.n}) | Field: ${rawArea} ${unitText} (${a.toFixed(2)} Acre) | Pump: ${tankL} L`;
+
+  const sorted = [...CROPS].sort((x,y) => (z.c.includes(y.id)?1:0) - (z.c.includes(x.id)?1:0));
+  document.getElementById("cropGrid").innerHTML = sorted.map(c => {
+    const rec = z.c.includes(c.id);
+    return `<button class="cbtn ${rec?"rec":""} ${c.id===cropId?"on":""}" onclick="selectCrop('${c.id}')"><span>${c.icon}</span>${c.name[lang]}${rec?" ★":""}</button>`;
+  }).join("");
+
+  renderTriageBar();
+
+  const c = CROPS.find(x => x.id===cropId) || CROPS[0];
+  const out = document.getElementById("out");
+
+  if(tab==="spray"){
+    const q = (document.getElementById("qSearch").value || "").trim().toLowerCase();
+    document.getElementById("qClear").style.display = q ? "block" : "none";
+
+    /* If user types a search query, search across ALL crops if current crop has no match */
+    const matchFn = (s) => {
+      const catOk = triageFilter==="all" || s.cat===triageFilter;
+      if(!catOk) return false;
+      if(!q) return true;
+      const hay = [
+        s.t.en, s.t.hi, s.sym.en, s.sym.hi, s.sci, s.eppo,
+        ...s.meds.map(m => m.tech + " " + m.sub)
+      ].join(" ").toLowerCase();
+      return hay.includes(q);
+    };
+
+    let list = c.sprays.filter(matchFn).map(s => ({...s, _crop:c}));
+    if(!list.length && q){
+      CROPS.forEach(cr => {
+        cr.sprays.filter(matchFn).forEach(s => list.push({...s, _crop:cr}));
+      });
+    }
+
+    if(!list.length){
+      out.innerHTML = `<div class="card">${lang==="en"
+        ? "No matching symptom or medicine found. Tap 'All Cues' or clear the search box."
+        : "इस खोज/लक्षण से जुड़ा कार्ड नहीं मिला। 'सभी लक्षण' दबाएं या खोज बॉक्स साफ करें।"}</div>`;
+      return;
+    }
+
+    out.innerHTML = list.map(s => {
+      const cr = s._crop;
+      const paths = localPreview[s.id] ? [localPreview[s.id]] : candidatePaths(s.assetBase);
+      const waLines = s.meds.map(m => {
+        const tot = (m.acre * a).toFixed(m.acre<1 ? 2 : 0);
+        if(!m.water) return `• ${m.tech}: ${tot} ${m.unit} (soil / furrow)`;
+        const perP = Math.max(1, Math.round((m.acre * tankL) / m.water));
+        const tCount = Math.max(1, Math.ceil((m.water * a) / tankL));
+        return `• ${m.tech}: ${tot} ${m.unit} total (${perP} ${m.unit} per ${tankL}L × ${tCount} tanks)`;
+      }).join("\n");
+      const wa = `*Kisan Guide Rajasthan*\n📍 ${dist.en} | ${cr.name[lang]} (${rawArea} ${unitText})\n🦠 *${s.t[lang]}* (${s.sci})\n🔍 ${s.sym[lang]}\n${waLines}\n⚠️ PHI: ${s.phi} | Verify CIB&RC label`;
+
+      const visual = paths.length
+        ? `<div class="img-wrap"><img id="img-${s.id}" data-idx="0" data-paths='${JSON.stringify(paths)}' src="${paths[0]}" alt="${s.t.en}" loading="lazy"><div class="img-cap">${localPreview[s.id]?(lang==="en"?"Custom device photo":"इस फ़ोन की फ़ोटो"):s.cap[lang]}</div></div>`
+        : fallbackHtml(s);
+
+      return `<div class="card">
+        <div class="prob-title">
+          <span>${cr.id!==c.id ? `[${cr.name[lang]}] ` : ""}${s.t[lang]}</span>
+          <span class="badge stg">${s.stg}</span>
+        </div>
+        <div class="badges">
+          <span class="badge moa">${s.moa}</span>
+          <span class="badge phi">PHI: ${s.phi}</span>
+        </div>
+        ${visual}
+        <div class="sym"><strong>${lang==="en"?"Symptom:":"पहचान:"}</strong> ${s.sym[lang]}</div>
+        <div class="etl">⚠️ ${lang==="en"?"Action Threshold (ETL):":"स्प्रे सीमा (ETL):"} ${s.etl[lang]}</div>
+        ${s.meds.map(m => {
+          const tot = (m.acre * a).toFixed(m.acre<1 ? 2 : 0);
+          const perPump = m.water
+            ? `${Math.max(1, Math.round((m.acre * tankL) / m.water))} ${m.unit}`
+            : (lang==="en" ? "Soil / Seed" : "मिट्टी / बीज");
+          const tanks = m.water ? String(Math.max(1, Math.ceil((m.water * a) / tankL))) : "—";
+          return `<div class="rx-box">
+            <div class="rx-name">✅ ${m.tech}</div>
+            <div class="rx-sub">${m.sub}${m.water ? ` • ${m.water} L/acre water` : ""}</div>
+            <div class="nums">
+              <div class="num"><small>${tankL}L ${lang==="en"?"TANK":"टंकी"}</small><b>${perPump}</b></div>
+              <div class="num"><small>${lang==="en"?"TOTAL QTY":"कुल मात्रा"}</small><b>${tot} ${m.unit}</b></div>
+              <div class="num"><small>${lang==="en"?"TANKS":"कुल टंकी"}</small><b>${tanks}</b></div>
+            </div>
+          </div>`;
+        }).join("")}
+        <div class="actions">
+          <button class="btn btn-deep" onclick="toggleDeep('${s.id}')">🔬 ${lang==="en"?"IPM & Look-Alikes":"IPM व अंतर"}</button>
+          <label class="btn">📷 ${lang==="en"?"Photo":"फ़ोटो"}<input type="file" accept="image/*" hidden onchange="savePreview('${s.id}',this)"></label>
+          <button class="btn btn-print" onclick="window.print()">🖨️ ${lang==="en"?"Slip":"पर्ची"}</button>
+          <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(wa)}">📲 WhatsApp</a>
+        </div>
+        <div class="deep-drawer ${openDeep[s.id]?"open":""}" id="deep-${s.id}">
+          <div class="deep-grid">
+            <div class="deep-kv"><small>${lang==="en"?"Scientific & EPPO":"वैज्ञानिक नाम व EPPO"}</small><b><em>${s.sci}</em> (${s.eppo})</b></div>
+            <div class="deep-kv"><small>${lang==="en"?"Research Source":"शोध संदर्भ"}</small><b>${s.ref}</b></div>
+          </div>
+          <div style="margin-bottom:7px"><strong>${lang==="en"?"Do not confuse with:":"इससे भ्रमित न हों:"}</strong> ${s.look[lang]}</div>
+          <strong>${lang==="en"?"IPM, Biocontrol & Rotation:":"IPM, जैविक बचाव व रोटेशन:"}</strong>
+          <ul class="deep-list">${s.ipm.map(x => `<li>${x}</li>`).join("")}</ul>
+        </div>
+      </div>`;
+    }).join("");
+
+    /* Multi-extension fallback handler so GitHub double-extensions (.webp.jpeg / .webp.webp) still work automatically */
+    out.querySelectorAll("img[id^='img-']").forEach(img => {
+      img.addEventListener("error", function(){
+        let paths = [];
+        try { paths = JSON.parse(this.getAttribute("data-paths") || "[]"); } catch(e){}
+        let idx = parseInt(this.getAttribute("data-idx") || "0", 10) + 1;
+        if(idx < paths.length){
+          this.setAttribute("data-idx", String(idx));
+          this.src = paths[idx];
+        } else {
+          const id = this.id.replace("img-","");
+          let prob = null;
+          CROPS.forEach(cr => { const found = cr.sprays.find(x => x.id===id); if(found) prob = found; });
+          const wrap = this.closest(".img-wrap");
+          if(prob && wrap) wrap.outerHTML = fallbackHtml(prob);
+        }
+      });
+    });
+
+  } else if(tab==="fert"){
+    const fertWa = `*Kisan Guide — Fertilizer Plan*\n📍 ${dist.en} | ${c.name[lang]} (${rawArea} ${unitText})\n` +
+      c.ferts.map(f => `• ${f.n[lang]}: ${(f.kg*a).toFixed(1)} kg (${(f.kg*a/f.bag).toFixed(1)} bags) — ${f.w[lang]}`).join("\n");
+
+    out.innerHTML = `<div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:8px">
+        <strong>${c.name[lang]} — ${lang==="en"?"General Nutrient Schedule":"सामान्य खाद तालिका"} (${rawArea} ${unitText})</strong>
+        <a class="pill-btn" style="background:#16a34a;color:#fff" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(fertWa)}">📲 WhatsApp</a>
+      </div>
+      ${c.ferts.map(f => {
+        const kg = (f.kg * a).toFixed(f.kg<1 ? 2 : 1);
+        const bags = (f.kg * a / f.bag).toFixed(1);
+        return `<div class="row">
+          <div>
+            <strong>${f.n[lang]}</strong>
+            <div style="font-size:.82rem;color:var(--mut)">${f.w[lang]}</div>
+          </div>
+          <div class="qty">${kg} kg<br><small>(${bags} × ${f.bag}kg ${lang==="en"?"bag":"बोरी"})</small></div>
+        </div>`;
+      }).join("")}
+      <div style="margin-top:10px;font-size:.79rem;color:var(--mut)">
+        ${lang==="en"
+          ? "Tip: Adjust doses using your Soil Health Card test values and organic FYM applied."
+          : "सुझाव: मृदा स्वास्थ्य कार्ड (Soil Health Card) जांच और गोबर खाद की मात्रा के अनुसार खाद घटाएं-बढ़ाएं।"}
+      </div>
+    </div>`;
+
+  } else if(tab==="info"){
+    const i = c.info;
+    const totalSeed = (i.seed * a).toFixed(i.seed < 3 ? 2 : 1);
+    const rows = [
+      [lang==="en"?"Sowing Window":"बुवाई का समय", i.win],
+      [lang==="en"?"Total Seed Required":"कुल बीज मात्रा", `${totalSeed} kg (${i.seed} kg/acre)`],
+      [lang==="en"?"Row × Plant Spacing":"कतार × पौधे की दूरी", i.spc],
+      [lang==="en"?"Crop Duration":"फसल अवधि", i.dur],
+      [lang==="en"?"Recommended Varieties (RJ)":"प्रमुख किस्में (राजस्थान)", i.var],
+      [lang==="en"?"Typical Yield Range":"सामान्य उपज क्षमता", i.yld]
+    ];
+    out.innerHTML = `<div class="card">
+      <div class="rx-box" style="margin-bottom:12px">
+        <div class="rx-name">🌱 ${lang==="en"?"Mandatory Seed Treatment (for "+totalSeed+" kg seed)":"अनिवार्य बीज उपचार ("+totalSeed+" किग्रा बीज हेतु)"}</div>
+        <div style="font-size:.86rem;margin-top:5px;color:var(--txt)">${i.treat[lang]}</div>
+      </div>
+      <div class="info-grid">${rows.map(([k,v]) => `<div class="kv"><small>${k}</small><b>${v}</b></div>`).join("")}</div>
+    </div>`;
+
+  } else {
+    out.innerHTML = `<div class="card">
+      <div class="prob-title" style="color:var(--p)">
+        <span>${lang==="en"?"6 Golden Field & Counter Spray Rules":"खेत व काउंटर स्प्रे के 6 जरूरी नियम"}</span>
+      </div>
+      <ul class="safe-list">${SAFETY_RULES[lang].map(r => `<li>${r}</li>`).join("")}</ul>
+    </div>`;
+  }
+}
+
+/* Restore saved preferences on load */
+if(prefs.area) document.getElementById("area").value = prefs.area;
+if(prefs.unit) document.getElementById("unit").value = prefs.unit;
+if(prefs.tank) document.getElementById("tank").value = prefs.tank;
+document.querySelectorAll(".belt").forEach(x => x.classList.remove("on"));
+if(document.getElementById("b-"+belt)) document.getElementById("b-"+belt).classList.add("on");
+applyLangChrome();
+populateDist();
+render();
+</script>
+</body>
+</html>
